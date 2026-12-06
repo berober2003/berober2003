@@ -1,34 +1,39 @@
 # Ben Roberts
 
-Chief Marketing & Technology Officer by day. The rest of the time I'm building an AI-run operating layer for my work, my businesses, and my life... then writing about what actually works.
+Operator, AI Builder, Strategist. I build software with a fleet of Claude Code agents, write about when to build it and when to buy it, and run a wood-fired pizza restaurant in Fayetteville on the side. Sailor. Engineer's mind, finance degree.
 
-Most of what I build runs in production for real businesses, so most of these repos are private. What's public here is what I can share. More is coming as I scrub projects for release.
+Everything here is my own work and my own views.
+
+## How much I ship
+
+As of December 6, 2026, over the trailing 12 months: **1,908 merged pull requests** (1,958 opened) across 68 repos I own, most of them private. This account started in January 2026.
+
+I count merged PRs because they are the unit of finished work. I don't quote commits or the contribution graph. About 5,800 of my commits come from an automated telemetry export, so the green squares overstate what I built by hand.
+
+The work goes through one loop: plan, build, a fresh-context review gate, then write down what it taught me. The loop is in [claude-ops](https://github.com/berober2003/claude-ops).
+
+<!-- metrics:start -->
+<!-- metrics:end -->
 
 ## What I'm building
 
-**[B4 Index](https://www.benroberts.ai/explore/)** — a software decision engine that scores 1,600+ software categories on one question: should you build it or buy it now that AI writes most of the code? 23,000+ vendors mapped, re-scored weekly as models improve.
+**[B4 Index](https://www.benroberts.ai/explore/)** scores 1,800+ software categories on one question: should you build it or buy it now that AI writes most of the code? Re-scored as models improve.
 
-**[Build or Buy](https://www.benroberts.ai/book/)** (book) — the framework behind the index, in book form.
+**[Build or Buy](https://www.benroberts.ai/book/)** is the book behind the index.
 
-**Life OS** — a personal cognitive system built on Claude Code. Agents with defined roles, persistent memory, an activity ledger, and a fleet of scheduled jobs that brief me every morning and capture everything I do. It runs my day.
+**Life OS** is a personal operating system on Claude Code. Agents with defined roles, persistent memory, an activity ledger, and scheduled jobs that brief me every morning. It's private because it holds my life.
 
-**[Claude Observatory](https://github.com/berober2003/claude-observatory)** — session-level analytics and usage intelligence for Claude Code. Open source.
+## Public repos
 
-**[claude-ops](https://github.com/berober2003/claude-ops)** — the operating system I run Claude Code on: model routing, delegation contracts, a fresh-context review gate, compound engineering, the layered research stack, skills architecture, and the job contract my automation fleet ships against. Every rule in it came from a real failure.
-
-**[remotion-video-factory](https://github.com/berober2003/remotion-video-factory)** — the prompt-driven video factory behind my motion graphics and social assets: themed, schema-validated Remotion compositions rendered from JSON props, driven end to end by an AI agent.
-
-**[7shifts MCP Server](https://github.com/berober2003/7shifts-mcp-server)** — an MCP server for 7shifts scheduling and labor data, built for my restaurant and open sourced. Schedules, time punches, wages, and daily sales through one Claude connection.
-
-## What I contribute to
-
-**[Context Hub](https://github.com/andrewyng/context-hub)** — Andrew Ng's project giving coding agents versioned, curated API docs they fetch on demand instead of hallucinating endpoints. I'm a contributor, and every build in my stack runs `chub` before writing integration code.
-
-## The through-line
-
-Software used to be a buy-it decision. Now every company with an AI-equipped builder has a third option, and the economics shift every quarter. I spend my time on that shift: scoring it, writing about it, and eating my own cooking by replacing my own software stack one system at a time.
+- **[claude-ops](https://github.com/berober2003/claude-ops)**: how I run Claude Code. Model routing by task, delegation contracts, the review gate, the research stack, and the job contract my unattended jobs follow. Every rule came from something that broke or burned money.
+- **[claude-observatory](https://github.com/berober2003/claude-observatory)**: session analytics for Claude Code. Tokens, cost, cache efficiency and context growth, read from the transcripts it already writes. Early development.
+- **[synthetic-user-harness](https://github.com/berober2003/synthetic-user-harness)**: usability testing with AI personas. One agent per fictional user browses your live site in a real browser and files a structured review.
+- **[remotion-video-factory](https://github.com/berober2003/remotion-video-factory)**: themed, schema-validated Remotion compositions rendered from JSON props and driven by an agent.
+- **[video-factory](https://github.com/berober2003/video-factory)**: the Film Series Kit. Chains short films about a process into one continuous machine.
+- **[7shifts-mcp-server](https://github.com/berober2003/7shifts-mcp-server)**: an MCP server for 7shifts schedules, time punches, wages and daily sales. I wrote it for my restaurant.
+- **[context-hub](https://github.com/berober2003/context-hub)**: my fork of Andrew Ng's project that gives coding agents versioned API docs on demand. I've sent API docs upstream, and every integration I build starts with `chub`.
 
 ## Elsewhere
 
-- Site + writing: [benroberts.ai](https://www.benroberts.ai)
+- Site and writing: [benroberts.ai](https://www.benroberts.ai)
 - Newsletter: [The Build Report](https://www.benroberts.ai/newsletter/)
