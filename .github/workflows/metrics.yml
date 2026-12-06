@@ -1,0 +1,77 @@
+name: Profile metrics
+
+# Renders a contribution calendar that includes private activity and puts it in README.md.
+# Needs a repo secret named METRICS_TOKEN. Without it, the job skips and the README text stands.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-metrics
+  cancel-in-progress: false
+
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HAS_TOKEN: ${{ secrets.METRICS_TOKEN != '' }}
+    steps:
+      - name: Check for METRICS_TOKEN
+        run: |
+          if [ "$HAS_TOKEN" != "true" ]; then
+            echo "::notice::METRICS_TOKEN is not set. Skipping. The README keeps its text numbers."
+          fi
+
+      - name: Render metrics
+        if: env.HAS_TOKEN == 'true'
+        uses: lowlighter/metrics@v3.34
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: berober2003
+          template: classic
+          base: ""
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
+          config_timezone: America/Chicago
+          filename: metrics.isocalendar.svg
+          output_action: commit
+          committer_branch: main
+          committer_message: "Auto-generated metrics for run #${{ github.run_number }}"
+
+      - name: Check out repo
+        if: env.HAS_TOKEN == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Show the image in README.md
+        if: env.HAS_TOKEN == 'true'
+        run: |
+          if [ ! -f metrics.isocalendar.svg ]; then
+            echo "::warning::metrics.isocalendar.svg was not produced. README left as is."
+            exit 0
+          fi
+          python3 - <<'PY'
+          import re, pathlib
+          p = pathlib.Path("README.md")
+          s = p.read_text()
+          block = ('<!-- metrics:start -->\n'
+                   '<img src="./metrics.isocalendar.svg" alt="Contribution calendar for the last year, including private repos">\n\n'
+                   '<sub>Includes private repos. Contains automated telemetry commits, so read the merged PR count above for the real number.</sub>\n'
+                   '<!-- metrics:end -->')
+          s = re.sub(r'<!-- metrics:start -->.*?<!-- metrics:end -->', block, s, flags=re.S)
+          p.write_text(s)
+          PY
+          if ! git diff --quiet README.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md
+            git commit -m "Auto-generated metrics: show image in README"
+            git push origin main
+          fi
