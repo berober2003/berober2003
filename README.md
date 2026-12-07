@@ -26,4 +26,5 @@ Operator, AI builder, strategist. I build with a fleet of Claude Code agents and
 **Life OS** is my personal operating system on Claude Code. Agents with real jobs and a briefing waiting for me every morning. It stays private because it holds my life.
 
 <!-- metrics:start -->
+<img src="./metrics.svg" alt="GitHub stats for the last year, including private repos">
 <!-- metrics:end -->
