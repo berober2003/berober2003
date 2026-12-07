@@ -1,6 +1,6 @@
 name: Profile metrics
 
-# Renders the contribution calendar and streaks (private contributions included) into README.md.
+# Renders the stats card (activity, repos, contribution calendar, private repos included) into README.md.
 # Uses a METRICS_TOKEN secret when present, otherwise the workflow's built-in token.
 
 on:
@@ -26,7 +26,8 @@ jobs:
           token: ${{ secrets.METRICS_TOKEN || github.token }}
           user: berober2003
           template: classic
-          base: ""
+          base: header, repositories
+          config_display: large
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
           config_timezone: America/Chicago
@@ -51,7 +52,7 @@ jobs:
           p = pathlib.Path("README.md")
           s = p.read_text()
           block = ('<!-- metrics:start -->\n'
-                   '<img src="./metrics.svg" alt="Contribution calendar for the last year, including private repos">\n'
+                   '<img src="./metrics.svg" alt="GitHub stats for the last year, including private repos">\n'
                    '<!-- metrics:end -->')
           s = re.sub(r'<!-- metrics:start -->.*?<!-- metrics:end -->', block, s, flags=re.S)
           p.write_text(s)
