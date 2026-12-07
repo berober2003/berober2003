@@ -1,7 +1,7 @@
 name: Profile metrics
 
 # Renders the profile stats card (activity, repos, contribution calendar, private repos included) into README.md.
-# Needs a repo secret named METRICS_TOKEN. Without it, the job skips and the README text stands.
+# Uses a METRICS_TOKEN secret when present, otherwise the workflow's built-in token.
 
 on:
   schedule:
@@ -20,19 +20,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      HAS_TOKEN: ${{ secrets.METRICS_TOKEN != '' }}
     steps:
-      - name: Check for METRICS_TOKEN
-        run: |
-          if [ "$HAS_TOKEN" != "true" ]; then
-            echo "::notice::METRICS_TOKEN is not set. Skipping."
-          fi
-
       - name: Render metrics
-        if: env.HAS_TOKEN == 'true'
         uses: lowlighter/metrics@v3.34
         with:
-          token: ${{ secrets.METRICS_TOKEN }}
+          token: ${{ secrets.METRICS_TOKEN || github.token }}
           user: berober2003
           template: classic
           base: header, activity, community, repositories
@@ -46,13 +38,11 @@ jobs:
           committer_message: "Auto-generated metrics for run #${{ github.run_number }}"
 
       - name: Check out repo
-        if: env.HAS_TOKEN == 'true'
         uses: actions/checkout@v4
         with:
           ref: main
 
       - name: Show the image in README.md
-        if: env.HAS_TOKEN == 'true'
         run: |
           if [ ! -f metrics.svg ]; then
             echo "::warning::metrics.svg was not produced. README left as is."
